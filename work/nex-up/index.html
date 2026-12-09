@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nex-up · timesheets to gross profit · Amas Dirga Mardika</title>
+<meta name="description" content="Case study: Nex-up, an internal product that turns timesheets into labour cost and project gross profit. FastAPI, PostgreSQL, Next.js, deployed on AWS.">
+<meta property="og:title" content="Nex-up: from timesheets to project gross profit · case study">
+<meta property="og:description" content="Timesheets become labour cost, labour cost becomes project margin. Designed and built end to end.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Amas Dirga Mardika, home"><span class="brand-mark">AD</span><span class="brand-name">Amas Dirga Mardika</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/erp/">ERP record</a>
+      <a class="hide-sm" href="/#practice">Practice</a>
+      <a href="/#contact">Contact</a>
+      <button class="theme-btn" type="button" data-theme-toggle>Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <div class="crumb label"><a href="/#work">Work</a><span>/</span><span>04</span></div>
+    <h1>From timesheets to project margin, every month.</h1>
+    <p class="lead">Nex-up is the internal system my company uses to plan and track gross profit per project. Engineers log time, the system turns hours into labour cost, combines it with sales and subcontractor cost, and shows managers each project's margin while there is still time to act.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Designer &amp; lead developer</dd></div>
+      <div><dt>Period</dt><dd>2025 – present</dd></div>
+      <div><dt>Stack</dt><dd>FastAPI, PostgreSQL 16, Next.js</dd></div>
+      <div><dt>Hosting</dt><dd>AWS, Docker Compose</dd></div>
+    </dl>
+    <div class="outcomes" aria-label="Outcomes">
+      <div><span class="label">Status</span><strong>Live</strong><p>In daily use across the office.</p></div>
+      <div><span class="label">Utilisation rate</span><strong>100%</strong><p>Everyone who should be logging time does it in Nex-up.</p></div>
+      <div><span class="label">Visibility</span><strong>Real time</strong><p>Gross profit and project cost are visible as they happen, and planning a project's cost is a form, not a spreadsheet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <span class="label">The problem</span>
+      <div>
+        <h2>Margins used to arrive after the project was over.</h2>
+        <p>Hours lived in an issue tracker, attendance in the HR system, sales and subcontract costs in another system, and the gross profit calculation in spreadsheets that someone rebuilt each month. An earlier Power BI prototype could show the numbers but not own them: nobody could enter a plan, approve it or trace a figure back to its hours.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <span class="label">What I did</span>
+      <div>
+        <h2>Finance rules first, screens second</h2>
+        <ol class="decisions">
+          <li><div><strong>Agree the formulas before writing code.</strong>Labour cost is hours × the employee's standard cost on that date, with one man-day fixed at eight man-hours. Gross profit is sales − labour − subcontract; GP % is GP ÷ sales. The calculation refuses to run if any employee lacks a standard cost for the period, instead of quietly undercounting.</div></li>
+          <li><div><strong>Blend actual and plan into one honest forecast.</strong>"Hybrid GP" uses actual cost up to each project's cutoff month and planned cost after it, so a project's margin turns from forecast into fact month by month. Maintenance contracts spread revenue evenly across their months.</div></li>
+          <li><div><strong>Integrate instead of re-keying.</strong>Scheduled jobs pull hours from Redmine, attendance from Talenta and sales and subcontract data from the sales system. The timesheet shows the user's Google Calendar beside it; Slack carries notifications.</div></li>
+          <li><div><strong>Control who can see a margin.</strong>Permissions are set per screen and per action (view, create, edit, delete, export, approve). Plans go through a configurable multi-step approval, and every API call is written to an audit log.</div></li>
+          <li><div><strong>Make the boring part less boring.</strong>Timesheets have grid, calendar, list and timeline views with attendance-coloured cells. The login page is a small canvas game, a kayak chased by a shark, that switches off for users who prefer reduced motion.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Walkthrough</span>
+      <div><h2>Three screens, redrawn</h2><p>Dummy projects and amounts. The real product supports dark and light themes in its teal brand.</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="figure wide reveal">
+        <div class="stage"><div class="screen" style="aspect-ratio:16/7">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;--m-sec:#89b4fa;border-radius:6px;border:1px solid var(--rule-strong);font-size:11px">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Nex-up · GP hybrid · FY2026</b></div>
+            <div class="mock-main" style="padding:14px 16px">
+              <div style="display:flex;gap:14px;font-size:9.5px;color:var(--m-mute)"><span><span class="mock-pill">A</span> actual</span><span><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span> plan</span><span>Cutoff per project</span></div>
+              <table class="mock-table" style="font-size:10px">
+                <tr><th>Project</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Sales</th><th>Cost</th><th>GP %</th></tr>
+                <tr><td>WN-2611 ERP rollout</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>820.0M</td><td>541.2M</td><td>34.0</td></tr>
+                <tr><td>WN-2614 Interface build</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>–</td><td>460.0M</td><td>402.0M</td><td><span class="mock-pill bad">12.6</span></td></tr>
+                <tr><td>WN-2620 Maintenance (TSMA)</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>240.0M</td><td>151.4M</td><td>36.9</td></tr>
+                <tr><td>WN-2633 Costing upgrade</td><td>–</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>385.0M</td><td>287.9M</td><td><span class="mock-pill warn">25.2</span></td></tr>
+              </table>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Fig. 1</b>Hybrid GP: each month is actual up to the project's cutoff and plan after it. Thin margins stand out before the project closes.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Timesheet · week 46</b></div>
+            <div class="mock-main">
+              <table class="mock-table">
+                <tr><th>Work no.</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+                <tr><td>WN-2611</td><td>4.0</td><td>6.0</td><td>–</td><td>3.5</td><td>8.0</td></tr>
+                <tr><td>WN-2614</td><td>4.0</td><td>2.0</td><td>–</td><td>4.5</td><td>–</td></tr>
+                <tr><td>Attendance</td><td style="background:#e2f6e5">8.0</td><td style="background:#e2f6e5">8.0</td><td style="background:#fde3e8">leave</td><td style="background:#e2f6e5">8.0</td><td style="background:#e2f6e5">8.0</td></tr>
+              </table>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--m-mute);font-size:8.5px">Grid · Calendar · List · Timeline</span><span class="mock-btn">Submit week</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Fig. 2</b>Hours sit next to attendance from HR, so gaps and overtime are visible before submitting.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Approval inbox</b></div>
+            <div class="mock-main">
+              <table class="mock-table">
+                <tr><th>Request</th><th>Step</th><th>From</th><th></th></tr>
+                <tr><td>GP plan WN-2633</td><td>2 / 3</td><td>PM</td><td><span class="mock-pill warn">Waiting</span></td></tr>
+                <tr><td>GP plan WN-2614</td><td>3 / 3</td><td>Dept. head</td><td><span class="mock-pill warn">Waiting</span></td></tr>
+                <tr><td>Std. price FY26</td><td>1 / 2</td><td>Finance</td><td><span class="mock-pill">Approved</span></td></tr>
+              </table>
+              <div style="display:flex;gap:6px;justify-content:flex-end"><span class="mock-btn" style="background:#fff;color:var(--m-ink);border:1px solid var(--m-line)">Return</span><span class="mock-btn">Approve</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Fig. 3</b>Multi-step approvals with configurable steps and approvers; every decision is logged.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Architecture</span>
+      <div><h2>A plain stack, run carefully</h2></div>
+    </div>
+    <figure class="figure flat reveal">
+      <svg class="diagram" viewBox="0 0 1000 380" role="img" aria-label="Diagram: users reach the Next.js web app through nginx with SSL on AWS. The web app calls a FastAPI service backed by PostgreSQL. Scheduled jobs pull data from Redmine, Talenta and the sales system; Slack and Google Calendar are connected. Database backups go to S3.">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="zone" x="200" y="20" width="560" height="340" rx="6"/>
+        <text class="zl" x="216" y="42">AWS · Docker Compose</text>
+        <rect class="box" x="20" y="150" width="140" height="70" rx="6"/>
+        <text class="t" x="90" y="182" text-anchor="middle">Staff</text>
+        <text class="s" x="90" y="202" text-anchor="middle">engineers · PMs</text>
+        <rect class="box" x="230" y="150" width="110" height="70" rx="6"/>
+        <text class="t" x="285" y="182" text-anchor="middle">nginx</text>
+        <text class="s" x="285" y="202" text-anchor="middle">SSL</text>
+        <rect class="box hi" x="380" y="150" width="150" height="70" rx="6"/>
+        <text class="t" x="455" y="182" text-anchor="middle">Next.js web</text>
+        <text class="s" x="455" y="202" text-anchor="middle">69 screens</text>
+        <rect class="box hi" x="570" y="130" width="170" height="110" rx="6"/>
+        <text class="t" x="655" y="164" text-anchor="middle">FastAPI</text>
+        <text class="s" x="655" y="184" text-anchor="middle">routes · services</text>
+        <text class="s" x="655" y="200" text-anchor="middle">RBAC · audit log</text>
+        <text class="s" x="655" y="216" text-anchor="middle">scheduled jobs</text>
+        <rect class="box" x="570" y="280" width="170" height="60" rx="6"/>
+        <text class="t" x="655" y="308" text-anchor="middle">PostgreSQL 16</text>
+        <text class="s" x="655" y="326" text-anchor="middle">60 tables</text>
+        <path class="ln" d="M160 185H230" marker-end="url(#a4)"/>
+        <path class="ln" d="M340 185H380" marker-end="url(#a4)"/>
+        <path class="ln" d="M530 185H570" marker-end="url(#a4)"/>
+        <path class="ln" d="M655 240V280" marker-end="url(#a4)"/>
+        <rect class="box ext" x="800" y="40" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="70" text-anchor="middle">Redmine · hours</text>
+        <rect class="box ext" x="800" y="105" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="135" text-anchor="middle">Talenta · attendance</text>
+        <rect class="box ext" x="800" y="170" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="200" text-anchor="middle">Sales system</text>
+        <rect class="box ext" x="800" y="235" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="265" text-anchor="middle">Slack · Calendar</text>
+        <rect class="box ext" x="800" y="300" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="330" text-anchor="middle">S3 · backups</text>
+        <path class="ln d" d="M800 65C770 65 770 150 740 160" marker-end="url(#a4)"/>
+        <path class="ln d" d="M800 130C780 130 770 170 740 175" marker-end="url(#a4)"/>
+        <path class="ln d" d="M800 195H740" marker-end="url(#a4)"/>
+        <path class="ln d" d="M740 215C770 220 780 260 800 260" marker-end="url(#a4)"/>
+        <path class="ln d" d="M740 310H800" marker-end="url(#a4)"/>
+      </svg>
+      <figcaption><b>Fig. 4</b>GitLab CI builds both images and checks the deploy script; production deploys are a deliberate manual step.</figcaption>
+    </figure>
+    <div class="stats-row reveal" style="margin-top:40px">
+      <div><div class="n">69</div><p>screens</p></div>
+      <div><div class="n">~300</div><p>API endpoints</p></div>
+      <div><div class="n">60</div><p>database tables</p></div>
+      <div><div class="n">~95</div><p>schema migrations (Alembic)</p></div>
+      <div><div class="n">6</div><p>permission types per screen</p></div>
+    </div>
+    <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
+      <span class="label">Stack</span>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2</span><span class="chip">Alembic</span><span class="chip">PostgreSQL 16</span><span class="chip">APScheduler</span><span class="chip">Next.js</span><span class="chip">TanStack Query</span><span class="chip">shadcn/ui</span><span class="chip">Recharts</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">GitLab CI</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="next-case" aria-label="More case studies">
+    <a href="/work/sei-mes/"><span class="label">← Previous · 03</span><strong>SEI-MES</strong></a>
+    <a href="/work/x-dashboard/" style="text-align:right"><span class="label">Next · 05</span><strong>x-dashboard →</strong></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>All screens are redrawn with dummy data.</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

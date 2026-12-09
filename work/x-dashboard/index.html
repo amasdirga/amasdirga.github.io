@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x-dashboard · analytics for mcframe X · Amas Dirga Mardika</title>
+<meta name="description" content="Case study in progress: x-dashboard, a self-service dashboard builder whose dataset catalog is generated from the mcframe X GraphQL schema, with layered access control.">
+<meta property="og:title" content="x-dashboard: self-service analytics for mcframe X · case study">
+<meta property="og:description" content="A dashboard builder whose catalog comes from the ERP's own schema. Foundations built, builder in progress.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Amas Dirga Mardika, home"><span class="brand-mark">AD</span><span class="brand-name">Amas Dirga Mardika</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/erp/">ERP record</a>
+      <a class="hide-sm" href="/#practice">Practice</a>
+      <a href="/#contact">Contact</a>
+      <button class="theme-btn" type="button" data-theme-toggle>Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <div class="crumb label"><a href="/#work">Work</a><span>/</span><span>05</span></div>
+    <h1>Stop writing a report for every request.</h1>
+    <p class="lead">x-dashboard lets a consultant or key user build dashboards on mcframe X data and share them, without a custom report for each request. Its dataset catalog is generated from the ERP's own GraphQL schema, and access can be limited down to a single site.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Architect &amp; developer</dd></div>
+      <div><dt>Period</dt><dd>Oct 2026 – present</dd></div>
+      <div><dt>Stack</dt><dd>Next.js 16, TypeScript, PostgreSQL</dd></div>
+      <div><dt>Status</dt><dd>In progress</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="note reveal"><b>Status, honestly:</b> authentication, users and groups, sharing, row-level restrictions, the dataset catalog and the ERP adapter are built and tested. The visual dashboard builder and the viewer runtime are specified but not built yet.</div>
+
+    <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
+      <span class="label">The problem</span>
+      <div>
+        <h2>The data is there. A safe way to use it is not.</h2>
+        <p>After a mcframe X go-live, report requests never stop: stock by warehouse, open POs by supplier, this month versus last. Each one becomes a small development job for the consultants. The ERP's GraphQL API already exposes 948 query operations; what is missing is a way for key users to use them without writing code and without seeing more than they should.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <span class="label">What I did</span>
+      <div>
+        <h2>Decisions so far</h2>
+        <ol class="decisions">
+          <li><div><strong>Generate the catalog from the schema.</strong>Datasets come from the ERP's introspection, so names and types are always right. Admins then add business labels, so "MS_MSBE_…_Srch01" becomes "Inventory list".</div></li>
+          <li><div><strong>Read-only by construction.</strong>The adapter only calls query operations, runs server-side, and enforces row caps and timeouts so one dashboard cannot load the tenant.</div></li>
+          <li><div><strong>Access in layers.</strong>Roles, groups, sharing per dashboard, and restrictions per dimension such as site. An "effective access" screen shows exactly what a given user will see, so nobody has to reason it out.</div></li>
+          <li><div><strong>Boundaries the build enforces.</strong>Four bounded contexts (access, catalog, authoring, data source), each in clean-architecture layers. Dependency rules are checked automatically, so the structure holds as the code grows.</div></li>
+          <li><div><strong>A hard line for AI.</strong>The planned assistant turns a prompt into a dashboard definition using metadata only. ERP data is never sent to the model.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Walkthrough</span>
+      <div><h2>What exists today</h2><p>Redrawn with dummy users and values.</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#1d4ed8;--m-pri-soft:#e1e9fd;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Catalog · Inventory list</b></div>
+            <div class="mock-main">
+              <div style="font:500 8.5px/1 var(--mono);color:var(--m-mute)">source: MS_MSBE_MSBELX0010_Srch01</div>
+              <table class="mock-table">
+                <tr><th>Field</th><th>Type</th><th>Business label</th><th>Role</th></tr>
+                <tr><td>itemCd</td><td>String</td><td style="font-family:var(--sans)">Item code</td><td><span class="mock-pill">dimension</span></td></tr>
+                <tr><td>whCd</td><td>String</td><td style="font-family:var(--sans)">Warehouse</td><td><span class="mock-pill">dimension</span></td></tr>
+                <tr><td>siteCd</td><td>String</td><td style="font-family:var(--sans)">Site</td><td><span class="mock-pill">dimension</span></td></tr>
+                <tr><td>stockQty</td><td>Decimal</td><td style="font-family:var(--sans)">Stock quantity</td><td><span class="mock-pill warn">measure</span></td></tr>
+              </table>
+              <div style="display:flex;justify-content:flex-end"><span class="mock-btn">Save labels</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Fig. 1</b>Schema fields get business labels and a role (dimension or measure). Field names are illustrative.</figcaption>
+      </figure>
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#1d4ed8;--m-pri-soft:#e1e9fd;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Users · Effective access</b></div>
+            <div class="mock-main">
+              <div class="mock-h">Dave D. <span style="color:var(--m-mute);font-weight:400">· groups: Production, Finance</span></div>
+              <table class="mock-table">
+                <tr><th>Dashboard</th><th>Via</th><th>Site restriction</th></tr>
+                <tr><td>Stock overview</td><td>group Production</td><td>Plant A</td></tr>
+                <tr><td>Open POs</td><td>group Finance</td><td>Plant A, Plant B</td></tr>
+                <tr><td>Daily output</td><td>direct share</td><td>Plant A</td></tr>
+              </table>
+              <div style="color:var(--m-mute);font-size:8.5px">Restrictions from all groups are combined and shown here before anything is shared.</div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Fig. 2</b>One screen answers "what can this person actually see?".</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Architecture</span>
+      <div><h2>Four contexts, one direction of dependency</h2></div>
+    </div>
+    <figure class="figure flat reveal">
+      <svg class="diagram" viewBox="0 0 1000 360" role="img" aria-label="Diagram: a Next.js app composes four bounded contexts: access, catalog, authoring and data source. Access and authoring store data in PostgreSQL. The data source context calls the mcframe X GraphQL API with read-only queries.">
+        <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="box hi" x="330" y="20" width="340" height="60" rx="6"/>
+        <text class="t" x="500" y="48" text-anchor="middle">Next.js app · composition root</text>
+        <text class="s" x="500" y="66" text-anchor="middle">server actions · Better Auth</text>
+        <rect class="box" x="40" y="140" width="200" height="90" rx="6"/>
+        <text class="t" x="140" y="174" text-anchor="middle">access</text>
+        <text class="s" x="140" y="194" text-anchor="middle">users · groups · sharing</text>
+        <text class="s" x="140" y="210" text-anchor="middle">dimension restrictions</text>
+        <rect class="box" x="280" y="140" width="200" height="90" rx="6"/>
+        <text class="t" x="380" y="174" text-anchor="middle">catalog</text>
+        <text class="s" x="380" y="194" text-anchor="middle">datasets · labels</text>
+        <text class="s" x="380" y="210" text-anchor="middle">from introspection</text>
+        <rect class="box" x="520" y="140" width="200" height="90" rx="6"/>
+        <text class="t" x="620" y="174" text-anchor="middle">authoring</text>
+        <text class="s" x="620" y="194" text-anchor="middle">dashboard definitions</text>
+        <text class="s" x="620" y="210" text-anchor="middle">publish · duplicate</text>
+        <rect class="box" x="760" y="140" width="200" height="90" rx="6"/>
+        <text class="t" x="860" y="174" text-anchor="middle">data source</text>
+        <text class="s" x="860" y="194" text-anchor="middle">GraphQL adapter</text>
+        <text class="s" x="860" y="210" text-anchor="middle">row caps · timeouts</text>
+        <path class="ln" d="M400 80C300 100 160 110 140 140" marker-end="url(#a5)"/>
+        <path class="ln" d="M460 80C420 100 390 120 380 140" marker-end="url(#a5)"/>
+        <path class="ln" d="M540 80C580 100 610 120 620 140" marker-end="url(#a5)"/>
+        <path class="ln" d="M600 80C700 100 840 110 860 140" marker-end="url(#a5)"/>
+        <rect class="box" x="160" y="280" width="440" height="56" rx="6"/>
+        <text class="t" x="380" y="306" text-anchor="middle">PostgreSQL · Drizzle ORM</text>
+        <text class="s" x="380" y="324" text-anchor="middle">access, catalog and authoring state</text>
+        <rect class="box ext" x="700" y="280" width="260" height="56" rx="6"/>
+        <text class="t" x="830" y="306" text-anchor="middle">mcframe X GraphQL</text>
+        <text class="s" x="830" y="324" text-anchor="middle">query operations only</text>
+        <path class="ln" d="M140 230C140 260 200 270 220 280" marker-end="url(#a5)"/>
+        <path class="ln" d="M380 230V280" marker-end="url(#a5)"/>
+        <path class="ln" d="M620 230C620 260 560 270 540 280" marker-end="url(#a5)"/>
+        <path class="ln" d="M860 230V280" marker-end="url(#a5)"/>
+      </svg>
+      <figcaption><b>Fig. 3</b>Contexts never import each other's internals; the app wires them together.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
+      <span class="label">Roadmap</span>
+      <div>
+        <dl class="kv">
+          <dt>Built</dt><dd>Login and password change, users, groups, sharing grants, dimension restrictions, effective access, dataset catalog with business labels, read-only ERP adapter</dd>
+          <dt>Next</dt><dd>Visual builder (charts, tables, grid layout), viewer runtime with period filters</dd>
+          <dt>Later</dt><dd>AI assistant on metadata only; REST, database and CSV sources</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="stats-row reveal" style="margin-top:40px">
+      <div><div class="n">4</div><p>bounded contexts</p></div>
+      <div><div class="n">948</div><p>ERP query operations in the source schema</p></div>
+      <div><div class="n">6</div><p>feature specs written before code</p></div>
+      <div><div class="n">~300</div><p>test files (Vitest, MSW, Testcontainers)</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="next-case" aria-label="More case studies">
+    <a href="/work/nex-up/"><span class="label">← Previous · 04</span><strong>Nex-up</strong></a>
+    <a href="/erp/" style="text-align:right"><span class="label">Next</span><strong>ERP delivery record →</strong></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>All screens are redrawn with dummy data.</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) build settings.
+# Keep working notes out of the published site.
+exclude:
+  - CLAUDE.md
+  - PLAN.md
