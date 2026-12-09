@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEI-MES · eksekusi shop floor · Amas Dirga Mardika</title>
+<meta name="description" content="Studi kasus: SEI-MES, manufacturing execution system berbasis QR yang memposting langsung ke database Oracle mcframe tanpa mengubah stored program yang ada. 21 modul, 126 endpoint, sekitar 1.800 test otomatis.">
+<meta property="og:title" content="SEI-MES: eksekusi shop floor di atas mcframe · studi kasus">
+<meta property="og:description" content="Penerimaan, perpindahan, produksi dan validasi pengiriman berbasis QR, masuk ke ERP dengan aman.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="alternate" hreflang="en" href="https://amasdirga.github.io/work/sei-mes/">
+<link rel="alternate" hreflang="id" href="https://amasdirga.github.io/id/work/sei-mes/">
+<link rel="alternate" hreflang="x-default" href="https://amasdirga.github.io/work/sei-mes/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/id/" aria-label="Amas Dirga Mardika, beranda"><span class="brand-mark">AD</span><span class="brand-name">Amas Dirga Mardika</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/id/#work" aria-current="page">Karya</a>
+      <a href="/id/erp/"><span class="hide-sm">Rekam jejak </span>ERP</a>
+      <a class="hide-sm" href="/id/#practice">Cara kerja</a>
+      <a href="/id/#contact">Kontak</a>
+      <a class="lang-switch" href="/work/sei-mes/" hreflang="en" lang="en" title="Read in English"><span>EN</span>/<span aria-current="true">ID</span></a>
+      <button class="theme-btn" type="button" data-theme-toggle>Gelap</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <div class="crumb label"><a href="/id/#work">Karya</a><span>/</span><span>03</span></div>
+    <h1>Eksekusi shop floor yang bisa dipercaya ERP.</h1>
+    <p class="lead">PT. Sunstar Engineering Indonesia memakai mcframe sebagai ERP-nya. SEI-MES adalah lapisan di lantai produksi: operator men-scan label untuk menerima material, memindahkan rak, mengeluarkan barang ke produksi, mencatat hasil dan memvalidasi pengiriman, dan setiap transaksinya langsung masuk ke database Oracle milik ERP.</p>
+    <dl class="facts">
+      <div><dt>Peran</dt><dd>Technical lead &amp; lead developer</dd></div>
+      <div><dt>Periode</dt><dd>2024 – sekarang</dd></div>
+      <div><dt>Teknologi</dt><dd>Next.js 16, ASP.NET Core, Oracle</dd></div>
+      <div><dt>ERP</dt><dd>mcframe CS</dd></div>
+    </dl>
+    <div class="outcomes" aria-label="Hasil">
+      <div><span class="label">Status</span><strong>Live</strong><p>Dipakai setiap hari di shop floor, menggantikan aplikasi lama yang sudah ketinggalan zaman.</p></div>
+      <div><span class="label">Performa shop floor</span><strong>+30%</strong><p>Dibanding aplikasi sebelumnya.</p></div>
+      <div><span class="label">Operator</span><strong>Lebih nyaman</strong><p>Teknologi yang lebih modern dan fitur-fitur baru membuat pekerjaan harian user jadi lebih nyaman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <span class="label">Masalahnya</span>
+      <div>
+        <h2>ERP tahu rencananya. Lantai produksi tahu kenyataannya.</h2>
+        <p>Pabrik sebenarnya sudah mencatat transaksi di lantai produksi, tapi dengan aplikasi yang sudah ketinggalan, baik dari sisi teknologi maupun fitur. Targetnya adalah pengganti yang mencatat setiap pergerakan saat itu juga, cukup dengan men-scan label di material, rak atau karton, dan yang memang enak dipakai operator.</p>
+        <p>Batasan utamanya: stored program Oracle milik ERP dipakai bersama proses lain dan tidak boleh diubah. Semua yang baru harus menyesuaikan diri di sekitarnya.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <span class="label">Yang saya lakukan</span>
+      <div>
+        <h2>Keputusan yang menjaga semuanya tetap aman</h2>
+        <ol class="decisions">
+          <li><div><strong>Jangan pernah mengubah stored program yang ada.</strong>Data baru masuk ke tabel staging lalu diposting lewat procedure milik ERP sendiri. Setiap perubahan database berupa script di repository yang di-review, bukan edit manual di server.</div></li>
+          <li><div><strong>Satu pola interaksi untuk semua modul.</strong>Scan atau cari referensi, sistem mengecek item, lokasi dan jumlah, operator konfirmasi, lalu data diposting. Dua puluh satu modul, satu kebiasaan yang sama.</div></li>
+          <li><div><strong>Desain untuk operator, bukan untuk demo.</strong>Navigasi penuh dengan keyboard (tombol panah, huruf A–F untuk kartu menu, Enter untuk membuka), input scanner yang langsung mencari saat Enter, peringatan perubahan yang belum disimpan, bahasa Inggris dan Indonesia, serta web app yang bisa di-install.</div></li>
+          <li><div><strong>Satu user, satu sesi aktif.</strong>Login di perangkat kedua akan memberi peringatan bahwa sesi sudah aktif dan bertanya dulu sebelum mengambil alih, jadi tidak ada dua perangkat yang memposting atas nama yang sama.</div></li>
+          <li><div><strong>Taruh manual di tempat pertanyaan muncul.</strong>Tombol <code>?</code> di setiap layar membuka user guide untuk layar itu. Panduannya berupa Markdown di repository yang sama, jadi selalu ikut rilis bersama kodenya.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Tur layar</span>
+      <div><h2>Empat layar, digambar ulang</h2><p>Layar aslinya berisi data pabrik, jadi yang ini digambar ulang dengan kode dan jumlah dummy.</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>SEI-MES · Inventory</b></div>
+            <div class="mock-main">
+              <div style="display:flex;gap:10px;font-size:9px;border-bottom:1px solid var(--m-line);padding-bottom:5px"><b style="color:var(--m-pri);border-bottom:2px solid var(--m-pri)">Inventory</b><span style="color:var(--m-mute)">Production</span><span style="color:var(--m-mute)">Shipping</span><span style="color:var(--m-mute)">Settings</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                <div class="mock-kpi" style="border-color:var(--m-pri)"><small>A</small><strong style="font-size:10px">Incoming</strong></div>
+                <div class="mock-kpi"><small>B</small><strong style="font-size:10px">Material in</strong></div>
+                <div class="mock-kpi"><small>C</small><strong style="font-size:10px">Rack move</strong></div>
+                <div class="mock-kpi"><small>D</small><strong style="font-size:10px">Goods issue</strong></div>
+                <div class="mock-kpi"><small>E</small><strong style="font-size:10px">Stock count</strong></div>
+                <div class="mock-kpi"><small>F</small><strong style="font-size:10px">Count result</strong></div>
+              </div>
+              <div style="color:var(--m-mute);font-size:8.5px;font-family:var(--mono)">← → tabs · A–F open · Enter select · Tab sidebar</div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 1</b>Menu yang dirancang untuk keyboard: huruf membuka kartu, panah berpindah area.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Goods issue</b></div>
+            <div class="mock-main">
+              <div class="mock-input"><span>MAT-24A-000318</span><span>⏎</span></div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><small>Item</small><strong style="font-size:10px">RM-ADH-120</strong></div>
+                <div class="mock-kpi"><small>From rack</small><strong style="font-size:10px">R03-B-02</strong></div>
+                <div class="mock-kpi"><small>Qty (kg)</small><strong>25.00</strong></div>
+              </div>
+              <table class="mock-table">
+                <tr><th>Label</th><th>Lot</th><th>Qty</th><th></th></tr>
+                <tr><td>MAT-24A-000316</td><td>L2407-11</td><td>25.00</td><td><span class="mock-pill">OK</span></td></tr>
+                <tr><td>MAT-24A-000318</td><td>L2407-12</td><td>25.00</td><td><span class="mock-pill warn">Newer lot</span></td></tr>
+              </table>
+              <div style="display:flex;justify-content:flex-end"><span class="mock-btn">Confirm &amp; post</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 2</b>Scan, cek, konfirmasi, posting. Kejanggalan ditandai sebelum diposting, bukan sesudahnya.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Shipment validation</b></div>
+            <div class="mock-main">
+              <div style="display:flex;justify-content:space-between"><span class="mock-h">DO-2611-0042</span><span class="mock-pill warn">4 / 5 cartons</span></div>
+              <table class="mock-table">
+                <tr><th>Part no.</th><th>Planned</th><th>Scanned</th><th></th></tr>
+                <tr><td>FG-SEAL-300</td><td>240</td><td>240</td><td><span class="mock-pill">Match</span></td></tr>
+                <tr><td>FG-SEAL-310</td><td>120</td><td>120</td><td><span class="mock-pill">Match</span></td></tr>
+                <tr><td>FG-ADH-050</td><td>60</td><td>48</td><td><span class="mock-pill warn">Short 12</span></td></tr>
+                <tr><td>FG-ADH-075</td><td>–</td><td>12</td><td><span class="mock-pill bad">Not on DO</span></td></tr>
+              </table>
+              <div class="mock-input"><span>Scan carton label…</span><span>⏎</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 3</b>Pengiriman dicek terhadap rencana kirim per karton; part yang salah ditahan sebelum naik truk.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Role management</b></div>
+            <div class="mock-main">
+              <div class="mock-h">Role: Warehouse operator</div>
+              <table class="mock-table">
+                <tr><th>Screen</th><th>View</th><th>Post</th><th>Edit</th></tr>
+                <tr><td>Incoming</td><td>●</td><td>●</td><td>–</td></tr>
+                <tr><td>Rack move</td><td>●</td><td>●</td><td>–</td></tr>
+                <tr><td>Goods issue</td><td>●</td><td>●</td><td>–</td></tr>
+                <tr><td>Loss edit</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><td>User mgmt</td><td>–</td><td>–</td><td>–</td></tr>
+              </table>
+              <div style="color:var(--m-mute);font-size:8.5px">Menus only show screens the role can open.</div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 4</b>Menu berdasarkan hak akses, dikelola bersama user, seksi dan perangkat.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Arsitektur</span>
+      <div><h2>Sistem baru di depan, ERP tetap utuh di belakang</h2></div>
+    </div>
+    <figure class="figure flat reveal">
+      <svg class="diagram" viewBox="0 0 1000 360" role="img" aria-label="Diagram: operators with scanners use the Next.js web app, which calls an ASP.NET Core API. The API writes to application and staging tables in Oracle and calls the ERP's existing stored procedures, which post to mcframe.">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="box" x="20" y="130" width="160" height="90" rx="6"/>
+        <text class="t" x="100" y="164" text-anchor="middle">Operators</text>
+        <text class="s" x="100" y="184" text-anchor="middle">desktop · mobile</text>
+        <text class="s" x="100" y="200" text-anchor="middle">barcode/QR scanner</text>
+        <rect class="box hi" x="230" y="130" width="190" height="90" rx="6"/>
+        <text class="t" x="325" y="164" text-anchor="middle">Web app</text>
+        <text class="s" x="325" y="184" text-anchor="middle">Next.js · PWA</text>
+        <text class="s" x="325" y="200" text-anchor="middle">EN / ID</text>
+        <rect class="box hi" x="470" y="110" width="210" height="130" rx="6"/>
+        <text class="t" x="575" y="146" text-anchor="middle">ASP.NET Core API</text>
+        <text class="s" x="575" y="168" text-anchor="middle">126 endpoints</text>
+        <text class="s" x="575" y="186" text-anchor="middle">JWT · RBAC · sessions</text>
+        <text class="s" x="575" y="204" text-anchor="middle">validators · services</text>
+        <text class="s" x="575" y="222" text-anchor="middle">repositories</text>
+        <path class="ln" d="M180 175H230" marker-end="url(#a3)"/>
+        <path class="ln" d="M420 175H470" marker-end="url(#a3)"/>
+        <rect class="zone" x="720" y="20" width="260" height="320" rx="6"/>
+        <text class="zl" x="736" y="42">Oracle · existing ERP database</text>
+        <rect class="box" x="745" y="60" width="210" height="60" rx="6"/>
+        <text class="t" x="850" y="88" text-anchor="middle">App + staging tables</text>
+        <text class="s" x="850" y="106" text-anchor="middle">versioned scripts</text>
+        <rect class="box ext" x="745" y="150" width="210" height="60" rx="6"/>
+        <text class="t" x="850" y="178" text-anchor="middle">Existing procedures</text>
+        <text class="s" x="850" y="196" text-anchor="middle">called, never modified</text>
+        <rect class="box ext" x="745" y="250" width="210" height="60" rx="6"/>
+        <text class="t" x="850" y="278" text-anchor="middle">mcframe CS</text>
+        <text class="s" x="850" y="296" text-anchor="middle">inventory · production</text>
+        <path class="ln" d="M680 140C710 140 715 90 745 90" marker-end="url(#a3)"/>
+        <path class="ln" d="M680 200C710 200 715 180 745 180" marker-end="url(#a3)"/>
+        <path class="ln" d="M850 120V150" marker-end="url(#a3)"/>
+        <path class="ln" d="M850 210V250" marker-end="url(#a3)"/>
+      </svg>
+      <figcaption><b>Gbr. 5</b>Kotak putus-putus adalah milik ERP dan diperlakukan sebagai kontrak yang tidak boleh diubah. Front end dan API dirilis sebagai container Docker.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
+      <span class="label">Engineering</span>
+      <div>
+        <h2>Bagaimana perubahan bisa masuk</h2>
+        <ul>
+          <li><strong>Spec dulu.</strong> Setiap fitur dimulai dari brief tertulis, requirement dalam format EARS, desain dan daftar task. Setiap tahap disetujui manusia sebelum lanjut ke tahap berikutnya, dan AI bekerja di dalam kerangka itu.</li>
+          <li><strong>Pipeline.</strong> GitLab menjalankan test xUnit lengkap dengan laporan coverage, test front-end dan build untuk kedua aplikasi. Tahap kedua mengirim diff merge request ke reviewer LLM dan menampilkan temuannya sebagai laporan code quality di GitLab.</li>
+          <li><strong>Dokumen acuan.</strong> Aturan produk, teknologi, struktur, database dan bisnis ditulis di repository, jadi developer baru dan asisten AI membaca aturan yang sama.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats-row reveal" style="margin-top:32px">
+      <div><div class="n">21</div><p>modul operasional</p></div>
+      <div><div class="n">126</div><p>endpoint API</p></div>
+      <div><div class="n">~860</div><p>test case backend (xUnit)</p></div>
+      <div><div class="n">~930</div><p>test front-end (Vitest)</p></div>
+      <div><div class="n">74</div><p>script database yang di-review</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="next-case" aria-label="Studi kasus lainnya">
+    <a href="/id/work/flow/"><span class="label">← Sebelumnya · 02</span><strong>Flow</strong></a>
+    <a href="/id/work/nex-up/" style="text-align:right"><span class="label">Berikutnya · 04</span><strong>Nex-up →</strong></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>Semua tampilan layar digambar ulang dengan data dummy.</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

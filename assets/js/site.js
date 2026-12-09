@@ -2,11 +2,12 @@
 (function () {
   var root = document.documentElement;
   root.classList.add("js");
+  var ID = root.lang === "id";
 
   // ---- Theme toggle (initial theme is set inline in <head> to avoid a flash) ----
   var btn = document.querySelector("[data-theme-toggle]");
   function label() {
-    if (btn) btn.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
+    if (btn) btn.textContent = root.dataset.theme === "dark" ? (ID ? "Terang" : "Light") : (ID ? "Gelap" : "Dark");
   }
   if (btn) {
     label();
@@ -79,7 +80,7 @@
     });
     var lg = document.createElement("div");
     lg.className = "g-legend";
-    lg.innerHTML = [["mcframe", "mcframe"], ["cronos", "Cronos"], ["bi", "BI & IoT"], ["idempiere", "iDempiere · custom"]]
+    lg.innerHTML = [["mcframe", "mcframe"], ["cronos", "Cronos"], ["bi", "BI & IoT"], ["idempiere", ID ? "iDempiere · kustom" : "iDempiere · custom"]]
       .map(function (p) { return '<span><i class="g-bar ' + p[0] + '" style="position:static;display:inline-block;width:14px;height:8px"></i>' + p[1] + "</span>"; }).join("");
     gantt.parentNode.insertBefore(lg, gantt.nextSibling);
   }
@@ -112,7 +113,7 @@
       // single-hue accents use a light shell: give it a visible edge
       app.querySelector(".f-side").style.borderRight = t.shell === "#ffffff" ? "1px solid " + t.line : "0";
       if (nameEl) nameEl.textContent = t.name;
-      if (kindEl) kindEl.textContent = t.kind;
+      if (kindEl) kindEl.textContent = ID ? t.kind.replace("Concept accent", "Aksen konsep").replace("Single-hue accent", "Aksen satu warna").replace("neutral", "netral") : t.kind;
       if (tokEl) {
         tokEl.innerHTML = [["primary", t.pri], ["marker", t.mark], ["shell", t.shell], ["surface", t.bg]]
           .map(function (p) { return "<dt>" + p[0] + "</dt><dd><i style=\"background:" + p[1] + "\"></i>" + p[1] + "</dd>"; }).join("");
@@ -127,7 +128,7 @@
       b.dataset.key = key;
       b.style.setProperty("--a", t.pri);
       b.style.setProperty("--b", t.mark);
-      b.setAttribute("aria-label", t.name + " theme");
+      b.setAttribute("aria-label", (ID ? "Tema " : "") + t.name + (ID ? "" : " theme"));
       b.title = t.name;
       b.addEventListener("click", function () { apply(key); });
       grid.appendChild(b);

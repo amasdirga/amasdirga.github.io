@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nex-up · dari timesheet ke gross profit · Amas Dirga Mardika</title>
+<meta name="description" content="Studi kasus: Nex-up, produk internal yang mengolah timesheet jadi labour cost dan gross profit proyek. FastAPI, PostgreSQL, Next.js, berjalan di AWS.">
+<meta property="og:title" content="Nex-up: dari timesheet ke gross profit proyek · studi kasus">
+<meta property="og:description" content="Timesheet jadi labour cost, labour cost jadi margin proyek. Dirancang dan dibangun dari nol.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="alternate" hreflang="en" href="https://amasdirga.github.io/work/nex-up/">
+<link rel="alternate" hreflang="id" href="https://amasdirga.github.io/id/work/nex-up/">
+<link rel="alternate" hreflang="x-default" href="https://amasdirga.github.io/work/nex-up/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/id/" aria-label="Amas Dirga Mardika, beranda"><span class="brand-mark">AD</span><span class="brand-name">Amas Dirga Mardika</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/id/#work" aria-current="page">Karya</a>
+      <a href="/id/erp/"><span class="hide-sm">Rekam jejak </span>ERP</a>
+      <a class="hide-sm" href="/id/#practice">Cara kerja</a>
+      <a href="/id/#contact">Kontak</a>
+      <a class="lang-switch" href="/work/nex-up/" hreflang="en" lang="en" title="Read in English"><span>EN</span>/<span aria-current="true">ID</span></a>
+      <button class="theme-btn" type="button" data-theme-toggle>Gelap</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="case-hero">
+  <div class="wrap">
+    <div class="crumb label"><a href="/id/#work">Karya</a><span>/</span><span>04</span></div>
+    <h1>Dari timesheet ke margin proyek, setiap bulan.</h1>
+    <p class="lead">Nex-up adalah sistem internal yang dipakai kantor saya untuk merencanakan dan memantau gross profit per proyek. Engineer mencatat jam kerja, sistem mengubahnya jadi labour cost, menggabungkannya dengan sales dan biaya subkon, lalu menunjukkan margin tiap proyek ke manajer selagi masih sempat mengambil tindakan.</p>
+    <dl class="facts">
+      <div><dt>Peran</dt><dd>Designer &amp; lead developer</dd></div>
+      <div><dt>Periode</dt><dd>2025 – sekarang</dd></div>
+      <div><dt>Teknologi</dt><dd>FastAPI, PostgreSQL 16, Next.js</dd></div>
+      <div><dt>Hosting</dt><dd>AWS, Docker Compose</dd></div>
+    </dl>
+    <div class="outcomes" aria-label="Hasil">
+      <div><span class="label">Status</span><strong>Live</strong><p>Dipakai setiap hari di seluruh kantor.</p></div>
+      <div><span class="label">Utilisation rate</span><strong>100%</strong><p>Semua yang wajib mengisi timesheet sudah melakukannya di Nex-up.</p></div>
+      <div><span class="label">Visibilitas</span><strong>Real time</strong><p>Gross profit dan cost proyek bisa dilihat saat itu juga, dan merencanakan cost proyek cukup lewat form, bukan spreadsheet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <span class="label">Masalahnya</span>
+      <div>
+        <h2>Dulu, margin baru ketahuan setelah proyek selesai.</h2>
+        <p>Jam kerja ada di issue tracker, absensi di sistem HR, sales dan biaya subkon di sistem lain, dan perhitungan gross profit di spreadsheet yang disusun ulang tiap bulan. Prototipe Power BI sebelumnya bisa menampilkan angka, tapi tidak bisa jadi sumbernya: tidak ada yang bisa memasukkan rencana, menyetujuinya, atau menelusuri angka sampai ke jam kerjanya.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <span class="label">Yang saya lakukan</span>
+      <div>
+        <h2>Aturan finance dulu, layar belakangan</h2>
+        <ol class="decisions">
+          <li><div><strong>Sepakati rumus sebelum menulis kode.</strong>Labour cost = jam × standard cost karyawan di tanggal itu, dengan 1 man-day = 8 man-hour. Gross profit = sales − labour − subkon; GP % = GP ÷ sales. Perhitungan tidak akan jalan kalau ada karyawan yang belum punya standard cost di periode itu, supaya angkanya tidak diam-diam kurang.</div></li>
+          <li><div><strong>Gabungkan aktual dan rencana jadi satu forecast yang jujur.</strong>"Hybrid GP" memakai cost aktual sampai bulan cutoff tiap proyek dan cost rencana setelahnya, jadi margin proyek berubah dari perkiraan jadi fakta bulan demi bulan. Kontrak maintenance membagi pendapatannya rata ke setiap bulan.</div></li>
+          <li><div><strong>Integrasikan, jangan input ulang.</strong>Job terjadwal menarik jam kerja dari Redmine, absensi dari Talenta, serta data sales dan subkon dari sistem sales. Di samping timesheet tampil Google Calendar milik user; notifikasi dikirim lewat Slack.</div></li>
+          <li><div><strong>Atur siapa yang boleh melihat margin.</strong>Hak akses diatur per layar dan per aksi (view, create, edit, delete, export, approve). Rencana melewati approval bertingkat yang bisa dikonfigurasi, dan setiap panggilan API tercatat di audit log.</div></li>
+          <li><div><strong>Bikin bagian yang membosankan jadi tidak terlalu membosankan.</strong>Timesheet punya tampilan grid, kalender, list dan timeline, dengan sel berwarna sesuai absensi. Halaman login-nya berupa game kanvas kecil, kayak yang dikejar hiu, yang otomatis mati untuk user yang memilih reduced motion.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Tur layar</span>
+      <div><h2>Tiga layar, digambar ulang</h2><p>Proyek dan nominalnya dummy. Produk aslinya punya tema gelap dan terang dengan warna brand teal.</p></div>
+    </div>
+    <div class="gallery">
+      <figure class="figure wide reveal">
+        <div class="stage"><div class="screen" style="aspect-ratio:16/7">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;--m-sec:#89b4fa;border-radius:6px;border:1px solid var(--rule-strong);font-size:11px">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Nex-up · GP hybrid · FY2026</b></div>
+            <div class="mock-main" style="padding:14px 16px">
+              <div style="display:flex;gap:14px;font-size:9.5px;color:var(--m-mute)"><span><span class="mock-pill">A</span> actual</span><span><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span> plan</span><span>Cutoff per project</span></div>
+              <table class="mock-table" style="font-size:10px">
+                <tr><th>Project</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Sales</th><th>Cost</th><th>GP %</th></tr>
+                <tr><td>WN-2611 ERP rollout</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>820.0M</td><td>541.2M</td><td>34.0</td></tr>
+                <tr><td>WN-2614 Interface build</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>–</td><td>460.0M</td><td>402.0M</td><td><span class="mock-pill bad">12.6</span></td></tr>
+                <tr><td>WN-2620 Maintenance (TSMA)</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>240.0M</td><td>151.4M</td><td>36.9</td></tr>
+                <tr><td>WN-2633 Costing upgrade</td><td>–</td><td><span class="mock-pill">A</span></td><td><span class="mock-pill">A</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td><span class="mock-pill" style="background:#e8eefc;color:#3557b7">P</span></td><td>385.0M</td><td>287.9M</td><td><span class="mock-pill warn">25.2</span></td></tr>
+              </table>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 1</b>Hybrid GP: tiap bulan berisi aktual sampai cutoff proyek dan rencana setelahnya. Margin yang tipis langsung kelihatan sebelum proyek selesai.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Timesheet · week 46</b></div>
+            <div class="mock-main">
+              <table class="mock-table">
+                <tr><th>Work no.</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+                <tr><td>WN-2611</td><td>4.0</td><td>6.0</td><td>–</td><td>3.5</td><td>8.0</td></tr>
+                <tr><td>WN-2614</td><td>4.0</td><td>2.0</td><td>–</td><td>4.5</td><td>–</td></tr>
+                <tr><td>Attendance</td><td style="background:#e2f6e5">8.0</td><td style="background:#e2f6e5">8.0</td><td style="background:#fde3e8">leave</td><td style="background:#e2f6e5">8.0</td><td style="background:#e2f6e5">8.0</td></tr>
+              </table>
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--m-mute);font-size:8.5px">Grid · Calendar · List · Timeline</span><span class="mock-btn">Submit week</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 2</b>Jam kerja ditampilkan di samping absensi dari HR, jadi kekurangan jam dan lembur sudah kelihatan sebelum submit.</figcaption>
+      </figure>
+
+      <figure class="figure reveal">
+        <div class="stage"><div class="screen">
+          <div class="mock" style="--m-pri:#02afb9;--m-pri-soft:#d9f5f6;border-radius:6px;border:1px solid var(--rule-strong)">
+            <div class="mock-bar"><i></i><i></i><i></i><b>Approval inbox</b></div>
+            <div class="mock-main">
+              <table class="mock-table">
+                <tr><th>Request</th><th>Step</th><th>From</th><th></th></tr>
+                <tr><td>GP plan WN-2633</td><td>2 / 3</td><td>PM</td><td><span class="mock-pill warn">Waiting</span></td></tr>
+                <tr><td>GP plan WN-2614</td><td>3 / 3</td><td>Dept. head</td><td><span class="mock-pill warn">Waiting</span></td></tr>
+                <tr><td>Std. price FY26</td><td>1 / 2</td><td>Finance</td><td><span class="mock-pill">Approved</span></td></tr>
+              </table>
+              <div style="display:flex;gap:6px;justify-content:flex-end"><span class="mock-btn" style="background:#fff;color:var(--m-ink);border:1px solid var(--m-line)">Return</span><span class="mock-btn">Approve</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption><b>Gbr. 3</b>Approval bertingkat dengan tahapan dan approver yang bisa diatur; setiap keputusan tercatat.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Arsitektur</span>
+      <div><h2>Stack sederhana, dijalankan dengan cermat</h2></div>
+    </div>
+    <figure class="figure flat reveal">
+      <svg class="diagram" viewBox="0 0 1000 380" role="img" aria-label="Diagram: users reach the Next.js web app through nginx with SSL on AWS. The web app calls a FastAPI service backed by PostgreSQL. Scheduled jobs pull data from Redmine, Talenta and the sales system; Slack and Google Calendar are connected. Database backups go to S3.">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="zone" x="200" y="20" width="560" height="340" rx="6"/>
+        <text class="zl" x="216" y="42">AWS · Docker Compose</text>
+        <rect class="box" x="20" y="150" width="140" height="70" rx="6"/>
+        <text class="t" x="90" y="182" text-anchor="middle">Staff</text>
+        <text class="s" x="90" y="202" text-anchor="middle">engineers · PMs</text>
+        <rect class="box" x="230" y="150" width="110" height="70" rx="6"/>
+        <text class="t" x="285" y="182" text-anchor="middle">nginx</text>
+        <text class="s" x="285" y="202" text-anchor="middle">SSL</text>
+        <rect class="box hi" x="380" y="150" width="150" height="70" rx="6"/>
+        <text class="t" x="455" y="182" text-anchor="middle">Next.js web</text>
+        <text class="s" x="455" y="202" text-anchor="middle">69 screens</text>
+        <rect class="box hi" x="570" y="130" width="170" height="110" rx="6"/>
+        <text class="t" x="655" y="164" text-anchor="middle">FastAPI</text>
+        <text class="s" x="655" y="184" text-anchor="middle">routes · services</text>
+        <text class="s" x="655" y="200" text-anchor="middle">RBAC · audit log</text>
+        <text class="s" x="655" y="216" text-anchor="middle">scheduled jobs</text>
+        <rect class="box" x="570" y="280" width="170" height="60" rx="6"/>
+        <text class="t" x="655" y="308" text-anchor="middle">PostgreSQL 16</text>
+        <text class="s" x="655" y="326" text-anchor="middle">60 tables</text>
+        <path class="ln" d="M160 185H230" marker-end="url(#a4)"/>
+        <path class="ln" d="M340 185H380" marker-end="url(#a4)"/>
+        <path class="ln" d="M530 185H570" marker-end="url(#a4)"/>
+        <path class="ln" d="M655 240V280" marker-end="url(#a4)"/>
+        <rect class="box ext" x="800" y="40" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="70" text-anchor="middle">Redmine · hours</text>
+        <rect class="box ext" x="800" y="105" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="135" text-anchor="middle">Talenta · attendance</text>
+        <rect class="box ext" x="800" y="170" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="200" text-anchor="middle">Sales system</text>
+        <rect class="box ext" x="800" y="235" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="265" text-anchor="middle">Slack · Calendar</text>
+        <rect class="box ext" x="800" y="300" width="180" height="50" rx="6"/>
+        <text class="t" x="890" y="330" text-anchor="middle">S3 · backups</text>
+        <path class="ln d" d="M800 65C770 65 770 150 740 160" marker-end="url(#a4)"/>
+        <path class="ln d" d="M800 130C780 130 770 170 740 175" marker-end="url(#a4)"/>
+        <path class="ln d" d="M800 195H740" marker-end="url(#a4)"/>
+        <path class="ln d" d="M740 215C770 220 780 260 800 260" marker-end="url(#a4)"/>
+        <path class="ln d" d="M740 310H800" marker-end="url(#a4)"/>
+      </svg>
+      <figcaption><b>Gbr. 4</b>GitLab CI membangun kedua image dan mengecek script deploy; deploy ke production sengaja dibuat manual.</figcaption>
+    </figure>
+    <div class="stats-row reveal" style="margin-top:40px">
+      <div><div class="n">69</div><p>layar</p></div>
+      <div><div class="n">~300</div><p>endpoint API</p></div>
+      <div><div class="n">60</div><p>tabel database</p></div>
+      <div><div class="n">~95</div><p>migrasi schema (Alembic)</p></div>
+      <div><div class="n">6</div><p>jenis hak akses per layar</p></div>
+    </div>
+    <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
+      <span class="label">Teknologi</span>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLAlchemy 2</span><span class="chip">Alembic</span><span class="chip">PostgreSQL 16</span><span class="chip">APScheduler</span><span class="chip">Next.js</span><span class="chip">TanStack Query</span><span class="chip">shadcn/ui</span><span class="chip">Recharts</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">GitLab CI</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="next-case" aria-label="Studi kasus lainnya">
+    <a href="/id/work/sei-mes/"><span class="label">← Sebelumnya · 03</span><strong>SEI-MES</strong></a>
+    <a href="/id/work/x-dashboard/" style="text-align:right"><span class="label">Berikutnya · 05</span><strong>x-dashboard →</strong></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>Semua tampilan layar digambar ulang dengan data dummy.</span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
