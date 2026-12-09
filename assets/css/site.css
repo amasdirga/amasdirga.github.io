@@ -467,3 +467,10 @@ h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.12}
 .lang-switch{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;display:inline-flex;gap:4px}
 .lang-switch span[aria-current]{color:var(--ink)}
 .lang-switch:hover span:not([aria-current]){color:var(--accent)}
+
+.outcome-note{margin:16px 0 0;max-width:72ch;color:var(--ink-2);font-size:15.5px}
+.outcome-note + .outcome-note{margin-top:10px}
+.outcome-note strong{color:var(--ink);font-weight:600}
+.site-nav a{white-space:nowrap}
+.work-result{display:flex;align-items:flex-start;max-width:60ch}
+.work-result::before{flex:none;margin-top:.5em}
