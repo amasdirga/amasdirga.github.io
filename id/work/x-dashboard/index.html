@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x-dashboard · analitik untuk mcframe X · Amas Dirga Mardika</title>
+<title>x-dashboard | analitik untuk mcframe X | Amas Dirga Mardika</title>
 <meta name="description" content="Studi kasus (masih berjalan): x-dashboard, dashboard builder self-service yang katalog datasetnya dihasilkan dari schema GraphQL mcframe X, dengan kontrol akses berlapis.">
-<meta property="og:title" content="x-dashboard: analitik self-service untuk mcframe X · studi kasus">
+<meta property="og:title" content="x-dashboard: analitik self-service untuk mcframe X | studi kasus">
 <meta property="og:description" content="Dashboard builder yang katalognya berasal dari schema ERP itu sendiri. Fondasi sudah jadi, builder sedang dikerjakan.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://amasdirga.github.io/assets/img/og.png">
@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Amas Dirga Mardika, ERP Consultant dan Business Systems Lead: membawa ERP sampai go-live, lalu membangun software di sekitarnya.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#f3f5f6">
 <link rel="alternate" hreflang="en" href="https://amasdirga.github.io/work/x-dashboard/">
 <link rel="alternate" hreflang="id" href="https://amasdirga.github.io/id/work/x-dashboard/">
 <link rel="alternate" hreflang="x-default" href="https://amasdirga.github.io/work/x-dashboard/">
@@ -43,7 +43,7 @@
 <main id="main">
 <section class="case-hero">
   <div class="wrap">
-    <div class="crumb label"><a href="/id/#work">Karya</a><span>/</span><span>05</span></div>
+    <div class="crumb label"><a href="/id/#work">Karya</a><span>/</span><span>x-dashboard</span></div>
     <h1>Berhenti bikin laporan baru untuk setiap permintaan.</h1>
     <p class="lead">x-dashboard memungkinkan konsultan atau key user membuat dashboard dari data mcframe X lalu membagikannya, tanpa perlu laporan kustom untuk tiap permintaan. Katalog datasetnya dihasilkan dari schema GraphQL milik ERP, dan aksesnya bisa dibatasi sampai satu site.</p>
     <dl class="facts">
@@ -57,23 +57,21 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="note reveal"><b>Status apa adanya:</b> autentikasi, user dan group, sharing, pembatasan data per baris, katalog dataset dan adapter ERP sudah dibangun dan dites. Dashboard builder visual dan runtime untuk viewer sudah dispesifikasikan tapi belum dibangun.</div>
+    <div class="note"><b>Status apa adanya:</b> autentikasi, user dan group, sharing, pembatasan data per baris, katalog dataset dan adapter ERP sudah dibangun dan dites. Dashboard builder visual dan runtime untuk viewer sudah dispesifikasikan tapi belum dibangun.</div>
 
     <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
-      <span class="label">Masalahnya</span>
+      <h2>Datanya ada. Cara aman memakainya yang belum ada.</h2>
       <div>
-        <h2>Datanya ada. Cara aman memakainya yang belum ada.</h2>
         <p>Setelah mcframe X go-live, permintaan laporan tidak ada habisnya: stok per gudang, PO yang masih open per supplier, bulan ini dibanding bulan lalu. Masing-masing jadi pekerjaan development kecil untuk konsultan. API GraphQL milik ERP sebenarnya sudah menyediakan 948 operasi query; yang belum ada adalah cara bagi key user untuk memakainya tanpa menulis kode dan tanpa melihat data yang bukan haknya.</p>
       </div>
     </div>
     <div class="prose">
-      <span class="label">Yang saya lakukan</span>
+      <h2>Keputusan sejauh ini</h2>
       <div>
-        <h2>Keputusan sejauh ini</h2>
         <ol class="decisions">
-          <li><div><strong>Bangun katalog dari schema.</strong>Dataset diambil dari introspection ERP, jadi nama dan type-nya selalu benar. Admin lalu menambahkan label bisnis, sehingga "MS_MSBE_…_Srch01" jadi "Inventory list".</div></li>
+          <li><div><strong>Bangun katalog dari schema.</strong>Dataset diambil dari introspection ERP, jadi nama dan type-nya selalu benar. Admin lalu menambahkan label bisnis, sehingga “MS_MSBE_…_Srch01” jadi “Inventory list”.</div></li>
           <li><div><strong>Read-only sejak dari desainnya.</strong>Adapter hanya memanggil operasi query, berjalan di server, dan membatasi jumlah baris serta waktu tunggu, jadi satu dashboard tidak bisa membebani tenant.</div></li>
-          <li><div><strong>Akses berlapis.</strong>Role, group, sharing per dashboard, dan pembatasan per dimensi seperti site. Layar "effective access" menunjukkan persis apa yang akan dilihat seorang user, jadi tidak perlu ditebak-tebak.</div></li>
+          <li><div><strong>Akses berlapis.</strong>Role, group, sharing per dashboard, dan pembatasan per dimensi seperti site. Layar “effective access” menunjukkan persis apa yang akan dilihat seorang user, jadi tidak perlu ditebak-tebak.</div></li>
           <li><div><strong>Batas yang dijaga otomatis.</strong>Empat bounded context (access, catalog, authoring, data source), masing-masing dengan lapisan clean architecture. Aturan dependency dicek otomatis, jadi strukturnya tetap terjaga walau kodenya terus bertambah.</div></li>
           <li><div><strong>Batas tegas untuk AI.</strong>Asisten yang direncanakan mengubah prompt jadi definisi dashboard hanya dengan metadata. Data ERP tidak pernah dikirim ke model.</div></li>
         </ol>
@@ -85,14 +83,13 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Tur layar</span>
       <div><h2>Yang sudah ada sekarang</h2><p>Digambar ulang dengan user dan nilai dummy.</p></div>
     </div>
     <div class="gallery">
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#1d4ed8;--m-pri-soft:#e1e9fd;border-radius:6px;border:1px solid var(--rule-strong)">
-            <div class="mock-bar"><i></i><i></i><i></i><b>Catalog · Inventory list</b></div>
+            <div class="mock-bar"><i></i><i></i><i></i><b>Catalog – Inventory list</b></div>
             <div class="mock-main">
               <div style="font:500 8.5px/1 var(--mono);color:var(--m-mute)">source: MS_MSBE_MSBELX0010_Srch01</div>
               <table class="mock-table">
@@ -106,14 +103,14 @@
             </div>
           </div>
         </div></div>
-        <figcaption><b>Gbr. 1</b>Field dari schema diberi label bisnis dan peran (dimension atau measure). Nama field hanya ilustrasi.</figcaption>
+        <figcaption>Field dari schema diberi label bisnis dan peran (dimension atau measure). Nama field hanya ilustrasi.</figcaption>
       </figure>
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#1d4ed8;--m-pri-soft:#e1e9fd;border-radius:6px;border:1px solid var(--rule-strong)">
-            <div class="mock-bar"><i></i><i></i><i></i><b>Users · Effective access</b></div>
+            <div class="mock-bar"><i></i><i></i><i></i><b>Users – Effective access</b></div>
             <div class="mock-main">
-              <div class="mock-h">Dave D. <span style="color:var(--m-mute);font-weight:400">· groups: Production, Finance</span></div>
+              <div class="mock-h">Dave D. <span style="color:var(--m-mute);font-weight:400">(groups: Production, Finance)</span></div>
               <table class="mock-table">
                 <tr><th>Dashboard</th><th>Via</th><th>Site restriction</th></tr>
                 <tr><td>Stock overview</td><td>group Production</td><td>Plant A</td></tr>
@@ -124,7 +121,7 @@
             </div>
           </div>
         </div></div>
-        <figcaption><b>Gbr. 2</b>Satu layar untuk menjawab "sebenarnya orang ini bisa melihat apa saja?".</figcaption>
+        <figcaption>Satu layar untuk menjawab “sebenarnya orang ini bisa melihat apa saja?”.</figcaption>
       </figure>
     </div>
   </div>
@@ -133,37 +130,36 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Arsitektur</span>
       <div><h2>Empat context, satu arah dependency</h2></div>
     </div>
-    <figure class="figure flat reveal">
+    <figure class="figure flat">
       <svg class="diagram" viewBox="0 0 1000 360" role="img" aria-label="Diagram: a Next.js app composes four bounded contexts: access, catalog, authoring and data source. Access and authoring store data in PostgreSQL. The data source context calls the mcframe X GraphQL API with read-only queries.">
         <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
         <rect class="box hi" x="330" y="20" width="340" height="60" rx="6"/>
-        <text class="t" x="500" y="48" text-anchor="middle">Next.js app · composition root</text>
-        <text class="s" x="500" y="66" text-anchor="middle">server actions · Better Auth</text>
+        <text class="t" x="500" y="48" text-anchor="middle">Next.js app, composition root</text>
+        <text class="s" x="500" y="66" text-anchor="middle">server actions, Better Auth</text>
         <rect class="box" x="40" y="140" width="200" height="90" rx="6"/>
         <text class="t" x="140" y="174" text-anchor="middle">access</text>
-        <text class="s" x="140" y="194" text-anchor="middle">users · groups · sharing</text>
+        <text class="s" x="140" y="194" text-anchor="middle">users, groups, sharing</text>
         <text class="s" x="140" y="210" text-anchor="middle">dimension restrictions</text>
         <rect class="box" x="280" y="140" width="200" height="90" rx="6"/>
         <text class="t" x="380" y="174" text-anchor="middle">catalog</text>
-        <text class="s" x="380" y="194" text-anchor="middle">datasets · labels</text>
+        <text class="s" x="380" y="194" text-anchor="middle">datasets, labels</text>
         <text class="s" x="380" y="210" text-anchor="middle">from introspection</text>
         <rect class="box" x="520" y="140" width="200" height="90" rx="6"/>
         <text class="t" x="620" y="174" text-anchor="middle">authoring</text>
         <text class="s" x="620" y="194" text-anchor="middle">dashboard definitions</text>
-        <text class="s" x="620" y="210" text-anchor="middle">publish · duplicate</text>
+        <text class="s" x="620" y="210" text-anchor="middle">publish, duplicate</text>
         <rect class="box" x="760" y="140" width="200" height="90" rx="6"/>
         <text class="t" x="860" y="174" text-anchor="middle">data source</text>
         <text class="s" x="860" y="194" text-anchor="middle">GraphQL adapter</text>
-        <text class="s" x="860" y="210" text-anchor="middle">row caps · timeouts</text>
+        <text class="s" x="860" y="210" text-anchor="middle">row caps, timeouts</text>
         <path class="ln" d="M400 80C300 100 160 110 140 140" marker-end="url(#a5)"/>
         <path class="ln" d="M460 80C420 100 390 120 380 140" marker-end="url(#a5)"/>
         <path class="ln" d="M540 80C580 100 610 120 620 140" marker-end="url(#a5)"/>
         <path class="ln" d="M600 80C700 100 840 110 860 140" marker-end="url(#a5)"/>
         <rect class="box" x="160" y="280" width="440" height="56" rx="6"/>
-        <text class="t" x="380" y="306" text-anchor="middle">PostgreSQL · Drizzle ORM</text>
+        <text class="t" x="380" y="306" text-anchor="middle">PostgreSQL, Drizzle ORM</text>
         <text class="s" x="380" y="324" text-anchor="middle">access, catalog and authoring state</text>
         <rect class="box ext" x="700" y="280" width="260" height="56" rx="6"/>
         <text class="t" x="830" y="306" text-anchor="middle">mcframe X GraphQL</text>
@@ -173,11 +169,11 @@
         <path class="ln" d="M620 230C620 260 560 270 540 280" marker-end="url(#a5)"/>
         <path class="ln" d="M860 230V280" marker-end="url(#a5)"/>
       </svg>
-      <figcaption><b>Gbr. 3</b>Antar-context tidak saling meng-import bagian dalamnya; aplikasi yang menyambungkan semuanya.</figcaption>
+      <figcaption>Antar-context tidak saling meng-import bagian dalamnya; aplikasi yang menyambungkan semuanya.</figcaption>
     </figure>
 
     <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
-      <span class="label">Roadmap</span>
+      <h2 class="prose-title">Roadmap</h2>
       <div>
         <dl class="kv">
           <dt>Sudah jadi</dt><dd>Login dan ganti password, user, group, hak sharing, pembatasan per dimensi, effective access, katalog dataset dengan label bisnis, adapter ERP read-only</dd>
@@ -186,7 +182,7 @@
         </dl>
       </div>
     </div>
-    <div class="stats-row reveal" style="margin-top:40px">
+    <div class="stats-row" style="margin-top:40px">
       <div><div class="n">4</div><p>bounded context</p></div>
       <div><div class="n">948</div><p>operasi query ERP di schema sumber</p></div>
       <div><div class="n">6</div><p>spesifikasi fitur yang ditulis sebelum kode</p></div>
@@ -197,7 +193,7 @@
 
 <div class="wrap">
   <nav class="next-case" aria-label="Studi kasus lainnya">
-    <a href="/id/work/flow/"><span class="label">← Sebelumnya · 04</span><strong>Flow</strong></a>
+    <a href="/id/work/flow/"><span class="label">← Studi kasus sebelumnya</span><strong>Flow</strong></a>
     <a href="/id/erp/" style="text-align:right"><span class="label">Berikutnya</span><strong>Rekam jejak ERP →</strong></a>
   </nav>
 </div>
@@ -205,7 +201,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>© 2026 Amas Dirga Mardika, Yogyakarta, Indonesia</span>
     <span>Semua tampilan layar digambar ulang dengan data dummy.</span>
   </div>
 </footer>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEI-MES · shop-floor execution · Amas Dirga Mardika</title>
+<title>SEI-MES | shop-floor execution | Amas Dirga Mardika</title>
 <meta name="description" content="Case study: SEI-MES, a QR-driven manufacturing execution system that posts into mcframe's Oracle database without modifying existing stored programs. 21 modules, 126 endpoints, about 1,800 automated tests.">
-<meta property="og:title" content="SEI-MES: shop-floor execution on top of mcframe · case study">
+<meta property="og:title" content="SEI-MES: shop-floor execution on top of mcframe | case study">
 <meta property="og:description" content="QR-driven receiving, movement, production and shipment validation, posting into the ERP safely.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://amasdirga.github.io/assets/img/og.png">
@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Amas Dirga Mardika, ERP Consultant and Business Systems Lead: I put ERP systems live, then build the software around them.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#f3f5f6">
 <link rel="alternate" hreflang="en" href="https://amasdirga.github.io/work/sei-mes/">
 <link rel="alternate" hreflang="id" href="https://amasdirga.github.io/id/work/sei-mes/">
 <link rel="alternate" hreflang="x-default" href="https://amasdirga.github.io/work/sei-mes/">
@@ -43,9 +43,9 @@
 <main id="main">
 <section class="case-hero">
   <div class="wrap">
-    <div class="crumb label"><a href="/#work">Work</a><span>/</span><span>03</span></div>
+    <div class="crumb label"><a href="/#work">Work</a><span>/</span><span>SEI-MES</span></div>
     <h1>Shop-floor execution that the ERP can trust.</h1>
-    <p class="lead">PT. Sunstar Engineering Indonesia runs mcframe as its ERP. SEI-MES is the layer on the floor: operators scan labels to receive material, move racks, issue to production, record output and validate shipments, and every transaction lands in the ERP's Oracle database.</p>
+    <p class="lead">PT. Sunstar Engineering Indonesia runs mcframe as its ERP. SEI-MES is the layer on the floor: operators scan labels to receive material, move racks, issue to production, record output and validate shipments, and every transaction lands in the ERP’s Oracle database.</p>
     <dl class="facts">
       <div><dt>Role</dt><dd>Technical lead &amp; lead developer</dd></div>
       <div><dt>Period</dt><dd>2024 – present</dd></div>
@@ -65,19 +65,17 @@
 <section class="section">
   <div class="wrap">
     <div class="prose">
-      <span class="label">The problem</span>
+      <h2>The ERP knows the plan. The floor knows what happened.</h2>
       <div>
-        <h2>The ERP knows the plan. The floor knows what happened.</h2>
         <p>The plant already recorded floor transactions, but on an application that had become outdated in both technology and features. The goal was a replacement that records each movement when it happens, by scanning the label on the material, the rack or the carton, and that operators actually enjoy using.</p>
-        <p>The hard constraint: the ERP's existing Oracle stored programs are shared with other processes and must not change. Everything new had to fit around them.</p>
+        <p>The hard constraint: the ERP’s existing Oracle stored programs are shared with other processes and must not change. Everything new had to fit around them.</p>
       </div>
     </div>
     <div class="prose">
-      <span class="label">What I did</span>
+      <h2>Decisions that kept it safe</h2>
       <div>
-        <h2>Decisions that kept it safe</h2>
         <ol class="decisions">
-          <li><div><strong>Never touch the existing stored programs.</strong>New data goes into staging tables and is posted through the ERP's own procedures. Every database change is a script in the repository that gets reviewed, never a hand edit on the server.</div></li>
+          <li><div><strong>Never touch the existing stored programs.</strong>New data goes into staging tables and is posted through the ERP’s own procedures. Every database change is a script in the repository that gets reviewed, never a hand edit on the server.</div></li>
           <li><div><strong>One interaction model for every module.</strong>Scan or look up a reference, the system checks item, location and quantity, the operator confirms, then it posts. Twenty-one modules, one muscle memory.</div></li>
           <li><div><strong>Design for operators, not for demos.</strong>Full keyboard navigation (arrow keys, letter keys A–F for menu cards, Enter to open), scanner input that searches on Enter, an unsaved-changes guard, English and Indonesian, and an installable web app.</div></li>
           <li><div><strong>One user, one active session.</strong>Logging in on a second device warns that a session is already active and asks before taking over, so two handhelds never post under one name.</div></li>
@@ -91,14 +89,13 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Walkthrough</span>
       <div><h2>Four screens, redrawn</h2><p>The real screens contain plant data, so these are redrawn with dummy codes and quantities.</p></div>
     </div>
     <div class="gallery">
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
-            <div class="mock-bar"><i></i><i></i><i></i><b>SEI-MES · Inventory</b></div>
+            <div class="mock-bar"><i></i><i></i><i></i><b>SEI-MES – Inventory</b></div>
             <div class="mock-main">
               <div style="display:flex;gap:10px;font-size:9px;border-bottom:1px solid var(--m-line);padding-bottom:5px"><b style="color:var(--m-pri);border-bottom:2px solid var(--m-pri)">Inventory</b><span style="color:var(--m-mute)">Production</span><span style="color:var(--m-mute)">Shipping</span><span style="color:var(--m-mute)">Settings</span></div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
@@ -109,14 +106,14 @@
                 <div class="mock-kpi"><small>E</small><strong style="font-size:10px">Stock count</strong></div>
                 <div class="mock-kpi"><small>F</small><strong style="font-size:10px">Count result</strong></div>
               </div>
-              <div style="color:var(--m-mute);font-size:8.5px;font-family:var(--mono)">← → tabs · A–F open · Enter select · Tab sidebar</div>
+              <div style="color:var(--m-mute);font-size:8.5px;font-family:var(--mono)">← → switch tabs, A–F open a card, Enter selects, Tab hides the sidebar</div>
             </div>
           </div>
         </div></div>
-        <figcaption><b>Fig. 1</b>Menu built for the keyboard: letters open cards, arrows switch areas.</figcaption>
+        <figcaption>Menu built for the keyboard: letters open cards, arrows switch areas.</figcaption>
       </figure>
 
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
             <div class="mock-bar"><i></i><i></i><i></i><b>Goods issue</b></div>
@@ -136,10 +133,10 @@
             </div>
           </div>
         </div></div>
-        <figcaption><b>Fig. 2</b>Scan, check, confirm, post. Exceptions are flagged before posting, not after.</figcaption>
+        <figcaption>Scan, check, confirm, post. Exceptions are flagged before posting, not after.</figcaption>
       </figure>
 
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
             <div class="mock-bar"><i></i><i></i><i></i><b>Shipment validation</b></div>
@@ -156,10 +153,10 @@
             </div>
           </div>
         </div></div>
-        <figcaption><b>Fig. 3</b>Shipments are checked against the delivery plan carton by carton; wrong parts are stopped at the dock.</figcaption>
+        <figcaption>Shipments are checked against the delivery plan carton by carton; wrong parts are stopped at the dock.</figcaption>
       </figure>
 
-      <figure class="figure reveal">
+      <figure class="figure">
         <div class="stage"><div class="screen">
           <div class="mock" style="--m-pri:#00587c;--m-pri-soft:#dceef5;border-radius:6px;border:1px solid var(--rule-strong)">
             <div class="mock-bar"><i></i><i></i><i></i><b>Role management</b></div>
@@ -177,7 +174,7 @@
             </div>
           </div>
         </div></div>
-        <figcaption><b>Fig. 4</b>Permission-based menus, managed alongside users, sections and devices.</figcaption>
+        <figcaption>Permission-based menus, managed alongside users, sections and devices.</figcaption>
       </figure>
     </div>
   </div>
@@ -186,30 +183,29 @@
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="label">Architecture</span>
       <div><h2>New system in front, ERP untouched behind</h2></div>
     </div>
-    <figure class="figure flat reveal">
+    <figure class="figure flat">
       <svg class="diagram" viewBox="0 0 1000 360" role="img" aria-label="Diagram: operators with scanners use the Next.js web app, which calls an ASP.NET Core API. The API writes to application and staging tables in Oracle and calls the ERP's existing stored procedures, which post to mcframe.">
         <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
         <rect class="box" x="20" y="130" width="160" height="90" rx="6"/>
         <text class="t" x="100" y="164" text-anchor="middle">Operators</text>
-        <text class="s" x="100" y="184" text-anchor="middle">desktop · mobile</text>
+        <text class="s" x="100" y="184" text-anchor="middle">desktop, mobile</text>
         <text class="s" x="100" y="200" text-anchor="middle">barcode/QR scanner</text>
         <rect class="box hi" x="230" y="130" width="190" height="90" rx="6"/>
         <text class="t" x="325" y="164" text-anchor="middle">Web app</text>
-        <text class="s" x="325" y="184" text-anchor="middle">Next.js · PWA</text>
+        <text class="s" x="325" y="184" text-anchor="middle">Next.js, PWA</text>
         <text class="s" x="325" y="200" text-anchor="middle">EN / ID</text>
         <rect class="box hi" x="470" y="110" width="210" height="130" rx="6"/>
         <text class="t" x="575" y="146" text-anchor="middle">ASP.NET Core API</text>
         <text class="s" x="575" y="168" text-anchor="middle">126 endpoints</text>
-        <text class="s" x="575" y="186" text-anchor="middle">JWT · RBAC · sessions</text>
-        <text class="s" x="575" y="204" text-anchor="middle">validators · services</text>
+        <text class="s" x="575" y="186" text-anchor="middle">JWT, RBAC, sessions</text>
+        <text class="s" x="575" y="204" text-anchor="middle">validators, services</text>
         <text class="s" x="575" y="222" text-anchor="middle">repositories</text>
         <path class="ln" d="M180 175H230" marker-end="url(#a3)"/>
         <path class="ln" d="M420 175H470" marker-end="url(#a3)"/>
         <rect class="zone" x="720" y="20" width="260" height="320" rx="6"/>
-        <text class="zl" x="736" y="42">Oracle · existing ERP database</text>
+        <text class="zl" x="736" y="42">Oracle, existing ERP database</text>
         <rect class="box" x="745" y="60" width="210" height="60" rx="6"/>
         <text class="t" x="850" y="88" text-anchor="middle">App + staging tables</text>
         <text class="s" x="850" y="106" text-anchor="middle">versioned scripts</text>
@@ -218,19 +214,18 @@
         <text class="s" x="850" y="196" text-anchor="middle">called, never modified</text>
         <rect class="box ext" x="745" y="250" width="210" height="60" rx="6"/>
         <text class="t" x="850" y="278" text-anchor="middle">mcframe CS</text>
-        <text class="s" x="850" y="296" text-anchor="middle">inventory · production</text>
+        <text class="s" x="850" y="296" text-anchor="middle">inventory, production</text>
         <path class="ln" d="M680 140C710 140 715 90 745 90" marker-end="url(#a3)"/>
         <path class="ln" d="M680 200C710 200 715 180 745 180" marker-end="url(#a3)"/>
         <path class="ln" d="M850 120V150" marker-end="url(#a3)"/>
         <path class="ln" d="M850 210V250" marker-end="url(#a3)"/>
       </svg>
-      <figcaption><b>Fig. 5</b>Dashed boxes belong to the ERP and are treated as read-only contracts. Front end and API ship as Docker containers.</figcaption>
+      <figcaption>Dashed boxes belong to the ERP and are treated as read-only contracts. Front end and API ship as Docker containers.</figcaption>
     </figure>
 
     <div class="prose" style="margin-top:clamp(40px,5vw,64px)">
-      <span class="label">Engineering</span>
+      <h2>How changes get in</h2>
       <div>
-        <h2>How changes get in</h2>
         <ul>
           <li><strong>Spec first.</strong> Each feature starts as a written brief, requirements in EARS format, a design and a task list. Each stage is approved by a person before the next begins, and AI assistance works inside that frame.</li>
           <li><strong>Pipeline.</strong> GitLab runs xUnit tests with coverage reports, front-end tests and builds for both apps. A second stage sends the merge-request diff to an LLM reviewer and publishes its findings as a GitLab code-quality report.</li>
@@ -238,7 +233,7 @@
         </ul>
       </div>
     </div>
-    <div class="stats-row reveal" style="margin-top:32px">
+    <div class="stats-row" style="margin-top:32px">
       <div><div class="n">21</div><p>operational modules</p></div>
       <div><div class="n">126</div><p>API endpoints</p></div>
       <div><div class="n">~860</div><p>backend test cases (xUnit)</p></div>
@@ -250,15 +245,15 @@
 
 <div class="wrap">
   <nav class="next-case" aria-label="More case studies">
-    <a href="/work/nex-up/"><span class="label">← Previous · 02</span><strong>Nex-up</strong></a>
-    <a href="/work/flow/" style="text-align:right"><span class="label">Next · 04</span><strong>Flow →</strong></a>
+    <a href="/work/nex-up/"><span class="label">← Previous case study</span><strong>Nex-up</strong></a>
+    <a href="/work/flow/" style="text-align:right"><span class="label">Next case study</span><strong>Flow →</strong></a>
   </nav>
 </div>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>© 2026 Amas Dirga Mardika · Yogyakarta, Indonesia</span>
+    <span>© 2026 Amas Dirga Mardika, Yogyakarta, Indonesia</span>
     <span>All screens are redrawn with dummy data.</span>
   </div>
 </footer>

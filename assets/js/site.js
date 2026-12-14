@@ -80,7 +80,7 @@
     });
     var lg = document.createElement("div");
     lg.className = "g-legend";
-    lg.innerHTML = [["mcframe", "mcframe"], ["cronos", "Cronos"], ["bi", "BI & IoT"], ["idempiere", ID ? "iDempiere · kustom" : "iDempiere · custom"]]
+    lg.innerHTML = [["mcframe", "mcframe"], ["cronos", "Cronos"], ["bi", "BI & IoT"], ["idempiere", ID ? "iDempiere dan kustom" : "iDempiere and custom"]]
       .map(function (p) { return '<span><i class="g-bar ' + p[0] + '" style="position:static;display:inline-block;width:14px;height:8px"></i>' + p[1] + "</span>"; }).join("");
     gantt.parentNode.insertBefore(lg, gantt.nextSibling);
   }
@@ -89,11 +89,11 @@
   var app = document.querySelector("[data-flow-app]");
   if (app) {
     var themes = {
-      edelweiss: { name: "Edelweiss", kind: "Concept accent · default", pri: "#364f3e", soft: "#e7ecd9", mark: "#e5b331", shell: "#364f3e", shellInk: "#f4f1e6", bg: "#f4f1e6", card: "#fffdf7", ink: "#1f2a22", mute: "#5f6b62", line: "#ddd8c8" },
+      edelweiss: { name: "Edelweiss", kind: "Concept accent, default", pri: "#364f3e", soft: "#e7ecd9", mark: "#e5b331", shell: "#364f3e", shellInk: "#f4f1e6", bg: "#f4f1e6", card: "#fffdf7", ink: "#1f2a22", mute: "#5f6b62", line: "#ddd8c8" },
       volt:      { name: "Volt", kind: "Concept accent", pri: "#4338ff", soft: "#e7e5ff", mark: "#c6f135", shell: "#0d0b1f", shellInk: "#eceaff", bg: "#f5f5fb", card: "#ffffff", ink: "#16142e", mute: "#5d5b78", line: "#e0dfee" },
       pulse:     { name: "Pulse", kind: "Concept accent", pri: "#b5179e", soft: "#f8e1f4", mark: "#2de2e6", shell: "#1b0b2e", shellInk: "#f4e9ff", bg: "#f8f5fa", card: "#ffffff", ink: "#24122f", mute: "#6b5a75", line: "#ebe1ef" },
       reef:      { name: "Reef", kind: "Concept accent", pri: "#0b7285", soft: "#dcf0f3", mark: "#ff8fc7", shell: "#06262c", shellInk: "#e3f6f8", bg: "#f3f8f8", card: "#ffffff", ink: "#0e2a2f", mute: "#56706f", line: "#d9e7e8" },
-      graphite:  { name: "Graphite", kind: "Concept accent · neutral", pri: "#27272a", soft: "#ececee", mark: "#a1a1aa", shell: "#18181b", shellInk: "#f4f4f5", bg: "#f6f6f7", card: "#ffffff", ink: "#18181b", mute: "#62626b", line: "#e2e2e6" },
+      graphite:  { name: "Graphite", kind: "Concept accent, neutral", pri: "#27272a", soft: "#ececee", mark: "#a1a1aa", shell: "#18181b", shellInk: "#f4f4f5", bg: "#f6f6f7", card: "#ffffff", ink: "#18181b", mute: "#62626b", line: "#e2e2e6" },
       sandstone: { name: "Sandstone", kind: "Concept accent", pri: "#5a3a2a", soft: "#f1e5dc", mark: "#2bb8a8", shell: "#5a3a2a", shellInk: "#fbf3ec", bg: "#f8f3ee", card: "#fffcf9", ink: "#2c1d15", mute: "#7a6559", line: "#e8ddd3" },
       blue:      { name: "Blue", kind: "Single-hue accent", pri: "#0f6cbd", soft: "#ebf3fc", mark: "#62acf5", shell: "#ffffff", shellInk: "#12304a", bg: "#f5f8fb", card: "#ffffff", ink: "#12304a", mute: "#4d647b", line: "#dde6ef" },
       teal:      { name: "Teal", kind: "Single-hue accent", pri: "#0e7490", soft: "#eaf8fb", mark: "#57d0f1", shell: "#ffffff", shellInk: "#0c3a47", bg: "#f4f9fa", card: "#ffffff", ink: "#0c3a47", mute: "#4d6a73", line: "#dbe9ec" },
